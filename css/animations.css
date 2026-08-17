@@ -1,0 +1,144 @@
+/* ==========================================================================
+   DevKit — Keyframes & Vivid Cyber Animations
+   ========================================================================== */
+
+/* Toast Entry / Exit */
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(50px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(50px) scale(0.92);
+  }
+}
+
+/* Aurora Ambient Glowing Orbs Float */
+@keyframes orbFloat {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.12);
+  }
+  100% {
+    transform: translate(-40px, -50px) scale(0.95);
+  }
+}
+
+/* Modal Appear */
+@keyframes modalScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Subtle Glow Pulse */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(0, 242, 254, 0.55);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes pulseGreen {
+  0%, 100% {
+    box-shadow: 0 0 6px var(--accent-green);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 14px var(--accent-green);
+    transform: scale(1.15);
+  }
+}
+
+/* Shimmer Loading Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Float Animation */
+@keyframes floatUp {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.floating-icon {
+  animation: floatUp 4s ease-in-out infinite;
+}
+
+/* Heart Pop when Favorited */
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45) rotate(-10deg); }
+  80% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+.heart-pop {
+  animation: heartPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Copy Ripple / Flash */
+@keyframes copyFlash {
+  0% { background-color: rgba(0, 242, 254, 0.35); }
+  100% { background-color: transparent; }
+}
+
+.copy-flash {
+  animation: copyFlash 0.6s ease-out;
+}
+
+/* Subtle Spin */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: spin 16s linear infinite;
+}

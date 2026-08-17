@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKit — Developer Utility Platform</title>
+  <meta name="description" content="DevKit is a modern all-in-one toolkit for developers featuring JSON tools, encoding, security utilities, generators, converters and more.">
+  <meta name="keywords" content="developer tools, json formatter, password generator, hash generator, base64 encoder, uuid generator, timestamp converter, color picker, developer utilities">
+  <meta name="author" content="DevKit Team">
+  
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DevKit — Developer Utility Platform">
+  <meta property="og:description" content="Powerful developer tools. One beautiful workspace. 100% offline, private and client-side.">
+  <meta property="og:image" content="assets/logo.svg">
+  <meta name="theme-color" content="#060911">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Vivid Ambient Glowing Aurora Background -->
+  <div class="ambient-glow-wrapper">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+  </div>
+
+  <!-- Interactive Subtle Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <button class="icon-btn mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="header-brand" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <div class="brand-logo-wrapper">
+          <img src="assets/logo.svg" alt="DevKit Logo" class="brand-logo">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            DevKit
+            <span class="brand-badge">PRO</span>
+          </div>
+          <span class="brand-tagline">Developer Utility Platform</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <button class="header-search-btn" id="header-search-btn" aria-label="Quick Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Search tools...</span>
+        <span class="kbd-badge">Ctrl + K</span>
+      </button>
+
+      <!-- Sound FX Toggle -->
+      <button class="icon-btn" id="sound-toggle-btn" title="Toggle Sound FX" aria-label="Toggle Audio Feedback">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+
+      <!-- Light / Dark Theme Toggle -->
+      <button class="icon-btn" id="theme-toggle-btn" title="Toggle Light / Dark Theme" aria-label="Toggle Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-btn github-btn" title="View on GitHub" aria-label="GitHub Repository">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div>
+        <div class="sidebar-heading">Tool Categories</div>
+        <nav class="sidebar-nav">
+          <div class="nav-item active" data-category="all">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              </span>
+              <span>All Tools</span>
+            </div>
+            <span class="nav-badge" id="stat-tools-count">12</span>
+          </div>
+          <div class="nav-item" data-category="JSON">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4a2 2 0 0 1 2-2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M4 12c-1 0-2 1-2 2v1c0 1-1 2-2 2 1 0 2 1 2 2v1c0 1 1 2 2 2"></path><path d="M10 12c1 0 2 1 2 2v1c0 1 1 2 2 2-1 0-2 1-2 2v1c0 1-1 2-2 2"></path></svg>
+              </span>
+              <span>JSON Tools</span>
+            </div>
+            <span class="nav-badge">2</span>
+          </div>
+          <div class="nav-item" data-category="Security">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </span>
+              <span>Security & Hashes</span>
+            </div>
+            <span class="nav-badge">2</span>
+          </div>
+          <div class="nav-item" data-category="Encoding">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </span>
+              <span>Encoding / Base64</span>
+            </div>
+            <span class="nav-badge">1</span>
+          </div>
+          <div class="nav-item" data-category="Generators">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+              </span>
+              <span>Generators</span>
+            </div>
+            <span class="nav-badge">2</span>
+          </div>
+          <div class="nav-item" data-category="Web">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </span>
+              <span>Web & Colors</span>
+            </div>
+            <span class="nav-badge">2</span>
+          </div>
+          <div class="nav-item" data-category="Text">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+              </span>
+              <span>Text Tools</span>
+            </div>
+            <span class="nav-badge">1</span>
+          </div>
+          <div class="nav-item" data-category="Time">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <span>Time & Epoch</span>
+            </div>
+            <span class="nav-badge">1</span>
+          </div>
+          <div class="nav-item" data-category="Utilities">
+            <div class="nav-item-content">
+              <span class="nav-item-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
+              </span>
+              <span>Dev Calculator</span>
+            </div>
+            <span class="nav-badge">1</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Privacy & System Info Footer -->
+      <div class="sidebar-footer">
+        <div class="privacy-badge">
+          <span class="status-dot"></span>
+          <span>100% Client-Side Privacy</span>
+        </div>
+        <p style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.45;">
+          Zero external server calls. All cryptographic and transformation operations run 100% in your browser.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Hero Welcome Banner -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+            <span>Next-Gen Developer Workspace</span>
+          </div>
+          <h1 class="hero-title">
+            Powerful developer tools.<br>
+            <span>One beautiful workspace.</span>
+          </h1>
+          <p class="hero-desc">
+            Fast, offline-ready utilities designed for engineers, security analysts, and creators. Zero latency, no telemetry, 100% browser-powered.
+          </p>
+
+          <!-- Search Input Box inside Hero -->
+          <div class="search-container">
+            <div class="search-input-wrapper">
+              <span class="search-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input type="text" id="global-search-input" class="search-input" placeholder="Search any tool (e.g. 'json', 'password', 'hash', 'base64')..." autocomplete="off">
+              <div class="search-shortcut">
+                <span class="kbd-badge">Ctrl + K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Overview Row -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          </div>
+          <div>
+            <div class="stat-value">12</div>
+            <div class="stat-label">Available Tools</div>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <div>
+            <div class="stat-value">0 ms</div>
+            <div class="stat-label">Server Latency (Offline)</div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </div>
+          <div>
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Private & Client-Side</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <div>
+            <div class="stat-value" id="stat-fav-count">4</div>
+            <div class="stat-label">Favorite Tools</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Favorite Tools Section -->
+      <section class="dashboard-section" id="favorites-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </span>
+            Favorite Tools
+          </h2>
+        </div>
+        <div class="tools-grid" id="favorites-grid">
+          <!-- Favorite tool cards rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Recently Used Tools Section -->
+      <section class="dashboard-section" id="recents-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </span>
+            Recently Used
+          </h2>
+          <div class="section-actions">
+            <button class="text-btn" id="clear-recents-btn">Clear History</button>
+          </div>
+        </div>
+        <div class="tools-grid" id="recents-grid">
+          <!-- Recent tool cards rendered by JS -->
+        </div>
+      </section>
+
+      <!-- All Tools Section -->
+      <section class="dashboard-section" id="all-tools-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </span>
+            All Tools
+          </h2>
+        </div>
+        <div class="tools-grid" id="all-tools-grid">
+          <!-- All tool cards rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div>
+          <strong>DevKit</strong> &bull; Open Source Developer Platform &bull; MIT License
+        </div>
+        <div class="footer-links">
+          <span>Press <kbd class="kbd-badge" style="cursor: pointer;" onclick="if(window.DevKitApp)window.DevKitApp.showShortcutsModal()">?</kbd> for shortcuts</span>
+          &bull;
+          <span>100% Client-Side</span>
+          &bull;
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Reusable Tool Modal Dialog -->
+  <div class="modal-backdrop" id="tool-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" id="tool-modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <div class="modal-tool-icon" id="modal-tool-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          </div>
+          <div>
+            <h3 class="modal-title" id="modal-tool-title">Tool Title</h3>
+            <p class="modal-subtitle" id="modal-tool-desc">Tool description</p>
+          </div>
+        </div>
+        <div class="modal-header-actions">
+          <span class="kbd-badge" style="margin-right: 6px;">ESC to Close</span>
+          <button class="icon-btn" id="modal-close-btn" aria-label="Close Modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-tool-body">
+        <!-- Tool UI dynamically mounted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main Application Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

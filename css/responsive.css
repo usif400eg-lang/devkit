@@ -1,0 +1,144 @@
+/* ==========================================================================
+   DevKit — Responsive Styles & Breakpoints
+   ========================================================================== */
+
+/* --- Tablet / Medium Screens (<= 1024px) --- */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+  
+  .main-wrapper {
+    padding: 24px 28px 48px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+}
+
+/* --- Mobile / Small Screens (<= 768px) --- */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  /* Transform Sidebar into Mobile Drawer */
+  .app-sidebar {
+    transform: translateX(-100%);
+    transition: transform var(--transition-smooth);
+    width: 280px;
+    box-shadow: 20px 0 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .app-sidebar.drawer-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 25;
+    display: none;
+  }
+
+  .sidebar-backdrop.active {
+    display: block;
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 16px 40px;
+    gap: 28px;
+  }
+
+  .header-search-btn .kbd-badge {
+    display: none;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 24px 20px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+  }
+
+  .search-shortcut {
+    display: none;
+  }
+
+  .search-input {
+    padding-right: 18px;
+  }
+
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-dialog {
+    max-height: 94vh;
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-header {
+    padding: 16px 20px;
+  }
+
+  .modal-body {
+    padding: 20px 16px;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    min-width: unset;
+    width: 100%;
+  }
+}
+
+/* --- Tiny Screens (<= 480px) --- */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions .github-btn {
+    display: none;
+  }
+}
